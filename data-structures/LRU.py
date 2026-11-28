@@ -14,42 +14,42 @@ from __future__ import annotations
 
 class Node:
     def __init__(
-        self, key: int, val: int, prev: Node | None = None, next: Node | None = None
+        self, key: int, value: int, prev: Node | None = None, next: Node | None = None
     ):
         self.key: int = key
-        self.val: int = val
+        self.value: int = value
         self.prev: Node | None = prev
         self.next: Node | None = next
 
 
 class LRU:
-    def __init__(self, cap: int = 10):
-        self.cap: int = cap
+    def __init__(self, capacity: int = 10):
+        self.capacity: int = capacity
         self.head: Node | None = None
         self.tail: Node | None = None
         self.cache: dict[int, Node] = {}
 
-    def put(self, key: int, val: int):
+    def put(self, key: int, value: int):
         if key in self.cache:
-            self.remove(self.cache[key])
-        node = Node(key, val)
+            self._remove(self.cache[key])
+        node = Node(key, value)
         self.cache[key] = node
-        self.insert(node)
-        if len(self.cache) > self.cap:
+        self._insert(node)
+        if len(self.cache) > self.capacity:
             assert self.head is not None
             lru = self.head
-            self.remove(lru)
+            self._remove(lru)
             del self.cache[lru.key]
 
     def get(self, key: int):
         if key in self.cache:
             node = self.cache[key]
-            self.remove(node)
-            self.insert(node)
-            return node.val
+            self._remove(node)
+            self._insert(node)
+            return node.value
         return -1
 
-    def insert(self, node: Node):
+    def _insert(self, node: Node):
         if self.tail is None:
             self.head = self.tail = node
             return
@@ -58,7 +58,7 @@ class LRU:
         self.tail.next = node
         self.tail = self.tail.next
 
-    def remove(self, node: Node | None):
+    def _remove(self, node: Node | None):
         if node is None:
             return
 
@@ -82,4 +82,3 @@ if __name__ == "__main__":
     print(lru_cache.cache)
     print(lru_cache.get(1))
     print(lru_cache.get(2))
-

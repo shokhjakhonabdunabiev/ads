@@ -36,8 +36,8 @@ class HashMap:
 
     def put(self, key: Hashable, val: Any) -> None:
         self.length += 1
-        if self.load_factor() >= 0.7:
-            self.resize()
+        if self._load_factor >= 0.7:
+            self._resize()
 
         idx = self.hash(key)
         node = ListNode(key, val)
@@ -87,10 +87,11 @@ class HashMap:
     def hash(self, key: Hashable) -> int:
         return hash(key) % self.capacity
 
-    def load_factor(self) -> float:
+    @property
+    def _load_factor(self) -> float:
         return self.length / self.capacity
 
-    def resize(self) -> None:
+    def _resize(self) -> None:
         self.capacity *= 2
         old_data = self.data
         self.data = [None] * self.capacity

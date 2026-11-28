@@ -2,52 +2,47 @@
 Implementation can be extended with load factor.
 """
 
+from typing import Any
+
 
 class ArrayList:
-    def __init__(self, capacity: int):
+    def __init__(self, capacity: int) -> None:
         self.capacity: int = capacity
-        self.array: list[int | None] = [None] * capacity
+        self.data: list[Any] = [None] * capacity
         self.length: int = 0
 
     def add(self, value: int) -> None:
         if self.length == self.capacity:
-            self.resize()
-        self.array[self.length] = value
+            self._resize()
+        self.data[self.length] = value
         self.length += 1
 
-    def get(self, index: int) -> int:
+    def get(self, index: int) -> Any:
         if index < 0 or index >= self.length:
-            return -1
+            raise IndexError("out of bounds")
+        return self.data[index]
 
-        value = self.array[index]
-        assert isinstance(value, int)
-
-        return value
-
-    def set(self, index: int, value: int) -> None:
+    def set(self, index: int, value: Any) -> None:
         if index < 0 or index >= self.length:
-            return
-        self.array[index] = value
+            raise IndexError("out of bounds")
+        self.data[index] = value
 
     def remove(self, index: int) -> None:
         if index < 0 or index >= self.length:
-            return
-        i = index
-        while i < self.length - 1:
-            self.array[i] = self.array[i + 1]
-            i += 1
-        self.array[i] = None
+            raise IndexError("out of bounds")
+        for i in range(index, self.length - 1):
+            self.data[i] = self.data[i + 1]
+        self.data[self.length - 1] = None
 
-    def resize(self) -> None:
-        old_capacity = self.capacity
-        self.capacity = old_capacity * 2
-        new_array: list[int | None] = [None] * self.capacity
-        for i in range(old_capacity):
-            new_array[i] = self.array[i]
-        self.array = new_array
+    def _resize(self) -> None:
+        self.capacity *= 2
+        new_data = [None] * self.capacity
+        for i in range(self.length):
+            new_data[i] = self.data[i]
+        self.data = new_data
 
     def __repr__(self) -> str:
-        return str(self.array)
+        return str(self.data)
 
 
 if __name__ == "__main__":
@@ -55,13 +50,14 @@ if __name__ == "__main__":
     print(lst)
     lst.add(1)
     lst.add(2)
+    print(lst)
     lst.add(3)
     lst.add(4)
+    print(lst)
     lst.add(5)
     print(lst)
     lst.set(3, 3)
-    lst.set(6, 3)
     print(lst)
     lst.remove(3)
     print(lst)
-
+    print(lst.get(2))

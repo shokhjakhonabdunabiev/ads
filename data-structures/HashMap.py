@@ -39,7 +39,7 @@ class HashMap:
         if self._load_factor >= 0.7:
             self._resize()
 
-        idx = self.hash(key)
+        idx = self._hash(key)
         node = ListNode(key, val)
 
         curr = self.data[idx]
@@ -58,7 +58,7 @@ class HashMap:
         prev.next = node
 
     def get(self, key: Hashable) -> Any:
-        idx = self.hash(key)
+        idx = self._hash(key)
         curr = self.data[idx]
         while curr:
             if curr.key == key:
@@ -66,7 +66,7 @@ class HashMap:
             curr = curr.next
 
     def remove(self, key: Hashable) -> None:
-        idx = self.hash(key)
+        idx = self._hash(key)
         prev, curr = None, self.data[idx]
         while curr and curr.key != key:
             prev = curr
@@ -84,7 +84,7 @@ class HashMap:
 
         return curr.val
 
-    def hash(self, key: Hashable) -> int:
+    def _hash(self, key: Hashable) -> int:
         return hash(key) % self.capacity
 
     @property

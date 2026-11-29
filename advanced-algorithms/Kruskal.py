@@ -1,16 +1,17 @@
 import heapq
 
+
 class UnionFind:
     def __init__(self, size: int):
         self.root = [i for i in range(size)]
         self.rank = [1] * size
-    
+
     def find(self, x: int) -> int:
         if x == self.root[x]:
             return x
         self.root[x] = self.find(self.root[x])
         return self.root[x]
-    
+
     def union(self, x, y):
         rootX = self.find(x)
         rootY = self.find(y)
@@ -26,6 +27,7 @@ class UnionFind:
     def connected(self, x, y):
         return self.find(x) == self.find(y)
 
+
 def minimumSpanningTree(edges: list[list[int]], n: int) -> list[list[int]]:
     min_heap = []
     for n1, n2, weight in edges:
@@ -39,3 +41,4 @@ def minimumSpanningTree(edges: list[list[int]], n: int) -> list[list[int]]:
             uf.union(n1, n2)
             mst.append([n1, n2])
     return mst
+

@@ -1,5 +1,5 @@
 def bellman_ford(graph, src, dest):
-    distances = dict()
+    distances = {}
     for node in graph:
         distances[node] = float("inf")
     distances[src] = 0
@@ -12,9 +12,10 @@ def bellman_ford(graph, src, dest):
     for u in graph:
         for v, w in graph[u].items():
             if relax_edge(distances, u, v, w):
-                raise Exception("negative cycle detected!")
+                raise ValueError("negative cycle detected!")
 
     return distances[dest]
+
 
 def relax_edge(distances, node1, node2, weight_1_2):
     if distances[node1] + weight_1_2 < distances[node2]:

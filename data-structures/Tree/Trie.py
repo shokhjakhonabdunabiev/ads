@@ -45,4 +45,3 @@ if __name__ == "__main__":
     print(trie.search("hella"))
     print(trie.startsWith("he"))
     print(trie.startsWith("ab"))
-

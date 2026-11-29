@@ -45,23 +45,23 @@ class BSTree:
                 if not (node.left or node.right):
                     node = None
                 elif node.right:
-                    node.val = self.successor(node)
+                    node.val = self._successor(node)
                     node.right = dfs(node.right, node.val)
                 else:
-                    node.val = self.predecessor(node)
+                    node.val = self._predecessor(node)
                     node.left = dfs(node.left, node.val)
             return node
 
         dfs(self.root, val)
 
-    def predecessor(self, node: Node) -> int:
+    def _predecessor(self, node: Node) -> int:
         assert node.left is not None
         node = node.left
         while node.right:
             node = node.right
         return node.val
 
-    def successor(self, node: Node) -> int:
+    def _successor(self, node: Node) -> int:
         assert node.right is not None
         node = node.right
         while node.left:
@@ -149,4 +149,3 @@ if __name__ == "__main__":
     print(bst.post_order())
     print(bst.find(23))
     bst.bfs()
-

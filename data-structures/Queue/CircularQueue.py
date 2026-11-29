@@ -2,10 +2,10 @@ from typing import Any
 
 
 class CircularQueue:
-    def __init__(self, k: int):
-        self.capacity = k
-        self.length = 0
-        self.data: list[Any] = [None] * k
+    def __init__(self, capacity: int):
+        self.capacity: int = capacity
+        self.length: int = 0
+        self.data: list[Any] = [None] * capacity
         self.head: int | None = None
         self.tail: int | None = None
 
@@ -56,13 +56,26 @@ class CircularQueue:
     def isFull(self) -> bool:
         return self.length == self.capacity
 
+    def __repr__(self) -> str:
+        return str(self.data)
 
-# Your MyCircularQueue object will be instantiated and called as such:
-# obj = MyCircularQueue(k)
-# param_1 = obj.enQueue(value)
-# param_2 = obj.deQueue()
-# param_3 = obj.Front()
-# param_4 = obj.Rear()
-# param_5 = obj.isEmpty()
-# param_6 = obj.isFull()
 
+if __name__ == "__main__":
+    q = CircularQueue(5)
+    print(q, "Front:", q.Front(), "Rear:", q.Rear())
+    q.enQueue(1)
+    q.enQueue(2)
+    q.enQueue(3)
+    q.enQueue(4)
+    q.enQueue(5)
+    q.enQueue(6)
+    print(q, "Front:", q.Front(), "Rear:", q.Rear())
+    q.enQueue(7)
+    q.enQueue(8)
+    print(q, "Front:", q.Front(), "Rear:", q.Rear())
+    q.deQueue()
+    q.deQueue()
+    print(q, "Front:", q.Front(), "Rear:", q.Rear())
+    q.enQueue(6)
+    q.enQueue(7)
+    print(q, "Front:", q.Front(), "Rear:", q.Rear())

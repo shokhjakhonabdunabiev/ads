@@ -1,16 +1,16 @@
+"""Implement Queue"""
+
 from __future__ import annotations
 
 from typing import Any
 
-""" Implement Queue """
-
 
 class Node:
-    def __init__(self, val: Any, next: Node | None = None):
-        self.val: Any = val
+    def __init__(self, value: Any, next: Node | None = None):
+        self.val: Any = value
         self.next: Node | None = next
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Node({self.val})"
 
 
@@ -18,11 +18,11 @@ class Queue:
     def __init__(self):
         self.head: Node | None = None
         self.tail: Node | None = None
-        self.length = 0
+        self.length: int = 0
 
     # Time Comeplexity: O(1)
     # Space Complexity: O(1)
-    def enque(self, val: Any):
+    def enque(self, val: Any) -> None:
         node = Node(val)
         self.length += 1
 
@@ -55,7 +55,7 @@ class Queue:
             return None
         return self.head.val
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         s = []
         curr = self.head
         while curr:

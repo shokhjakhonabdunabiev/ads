@@ -205,4 +205,3 @@ if __name__ == "__main__":
     # 1-2-5-6-7 3-8-9-4
     uf.union(9, 4)
     print(uf.connected(4, 9))  # true
-

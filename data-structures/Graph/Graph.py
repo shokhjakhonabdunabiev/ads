@@ -1,12 +1,14 @@
-'''
+"""
 Graph
-'''
+"""
+
 from collections import deque
 
+
 class Graph:
-    def __init__(self, directed=False):
-        self.adj = dict()
-        self.directed = directed
+    def __init__(self, directed: bool = False):
+        self.adj: dict = {}
+        self.directed: bool = directed
 
     def add_node(self, node):
         if node not in self.adj:
@@ -37,7 +39,7 @@ class Graph:
 
     def __repr__(self):
         return "\n".join(f"{u}: {self.adj[u]}" for u in self.adj)
-    
+
 
 def bfs(graph: Graph, start):
     res = []
@@ -52,10 +54,12 @@ def bfs(graph: Graph, start):
             q.append(neigh)
     return res
 
-def dfs(graph: Graph, start, visited=set(), res=[]):
+
+def dfs(graph: Graph, start, visited: set, res: list):
     if start in visited:
         return
     visited.add(start)
     res.append(start)
     for neigh in graph.neighbors(start):
         dfs(graph, neigh, visited, res)
+

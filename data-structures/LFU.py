@@ -65,7 +65,7 @@ class LinkedList:
 
 class LFU:
     def __init__(self, capacity: int):
-        self.cap: int = capacity
+        self.capacity: int = capacity
         self.min_freq: int = 0
         self.cache: dict[int, int] = {}  # <key, value>
         self.cnt_map: dict[int, int] = collections.defaultdict(int)  # <key, cnt>
@@ -76,23 +76,23 @@ class LFU:
     def get(self, key: int) -> int:
         if key not in self.cache:
             return -1
-        self.counter(key)
+        self._counter(key)
         return self.cache[key]
 
     def put(self, key: int, value: int) -> None:
-        if self.cap == 0:
+        if self.capacity == 0:
             return
 
-        if key not in self.cache and len(self.cache) == self.cap:
+        if key not in self.cache and len(self.cache) == self.capacity:
             res = self.list_map[self.min_freq].popleft()
             self.cache.pop(res, None)
             self.cnt_map.pop(res, None)
 
         self.cache[key] = value
-        self.counter(key)
+        self._counter(key)
         self.min_freq = min(self.min_freq, self.cnt_map[key])
 
-    def counter(self, key: int):
+    def _counter(self, key: int):
         cnt = self.cnt_map[key]
         self.cnt_map[key] += 1
         self.list_map[cnt].pop(key)
@@ -107,4 +107,3 @@ if __name__ == "__main__":
     lfu.put(2, 2)
     lfu.get(1)
     lfu.get(2)
-

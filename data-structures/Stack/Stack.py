@@ -6,23 +6,23 @@ from typing import Any
 
 
 class Node:
-    def __init__(self, val: Any, prev: Node | None = None):
-        self.val: int = val
+    def __init__(self, value: Any, prev: Node | None = None):
+        self.value: int = value
         self.prev: Node | None = prev
 
     def __repr__(self):
-        return f"Node({self.val})"
+        return f"Node({self.value})"
 
 
 class Stack:
     def __init__(self):
         self.head: Node | None = None
-        self.length = 0
+        self.length: int = 0
 
     # Time Comeplexity: O(1)
     # Space Complexity: O(1)
-    def push(self, val: Any):
-        node = Node(val)
+    def push(self, value: Any):
+        node = Node(value)
         self.length += 1
         if self.length == 1:
             self.head = node
@@ -42,7 +42,7 @@ class Stack:
         self.length -= 1
         head = self.head
         self.head = self.head.prev
-        return head.val
+        return head.value
 
     # Time Comeplexity: O(1)
     # Space Complexity: O(1)
@@ -52,7 +52,7 @@ class Stack:
 
         assert self.head is not None
 
-        return self.head.val
+        return self.head.value
 
     def __repr__(self):
         s = []
